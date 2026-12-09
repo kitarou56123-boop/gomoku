@@ -54,7 +54,7 @@ h1{
   padding:6px 14px;cursor:pointer;min-height:38px;
 }
 .levels{align-items:center}
-.levels button{width:44px;padding:8px 0}
+.levels button{min-width:64px;padding:8px 14px}
 .lvLabel{font-weight:700;margin-right:4px}
 .modes button[aria-pressed="true"]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 button:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
@@ -86,11 +86,9 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointe
   <h1>五目並べ</h1>
   <div class="modes levels" role="group" aria-label="CPUの強さ">
     <span class="lvLabel">強さ</span>
-    <button data-lv="1" aria-pressed="false">1</button>
-    <button data-lv="2" aria-pressed="false">2</button>
-    <button data-lv="3" aria-pressed="true">3</button>
-    <button data-lv="4" aria-pressed="false">4</button>
-    <button data-lv="5" aria-pressed="false">5</button>
+    <button data-lv="3" aria-pressed="true">並</button>
+    <button data-lv="5" aria-pressed="false">強</button>
+    <button data-lv="6" aria-pressed="false">異常</button>
   </div>
   <div class="modes" role="group" aria-label="手番">
     <span class="lvLabel">手番</span>
@@ -114,6 +112,7 @@ const scoreEl=document.getElementById('score');
 let board, history, turn, over, winLine, mode='cpuB', thinking=false;
 let wins={you:0,cpu:0};
 let level=3, nextMode='cpuB', undoAt=-1;
+const LVNAME={3:'並',5:'強',6:'異常'};
 // 強さごとの設定：守りの重視度、先読みする候補数、さらに自分の次の手まで読むか
 // （どの強さでも、勝ちを見逃したり、負けを放置したりはしない）
 const LV={
@@ -121,7 +120,8 @@ const LV={
   2:{def:1,look:0,deep:false},
   3:{def:1,look:6,deep:false},
   4:{def:1.1,look:14,deep:false},
-  5:{def:1.1,look:20,deep:true}
+  5:{def:1.1,look:20,deep:true},
+  6:{def:1.1,look:20,deep:true}
 };
 const DIRS=[[1,0],[0,1],[1,1],[1,-1]];
 
@@ -173,7 +173,7 @@ function updateStatus(){
   }else if(thinking) statusEl.innerHTML=`${dot(turn)}CPUが考えています…`;
   else if(!cpu) statusEl.innerHTML=`${dot(turn)}${name(turn)}の番です`;
   else statusEl.innerHTML=`${dot(turn)}あなたの番です`;
-  scoreEl.textContent=`強さ${level}　あなた ${wins.you} 勝 ／ CPU ${wins.cpu} 勝`;
+  scoreEl.textContent=`強さ「${LVNAME[level]}」　あなた ${wins.you} 勝 ／ CPU ${wins.cpu} 勝`;
   const rb=document.getElementById('reset');
   if(over){
     rb.textContent='次の対局へ';
@@ -784,7 +784,8 @@ const ENG=(()=>{
   const CFG={
     3:{vcf:150,vct:300,vctD:2,ab:60,safe:0,safeD:0,per:0,early:0.5,aw:1.8},
     4:{vcf:350,vct:700,vctD:4,ab:1200,safe:2500,safeD:4,per:600,early:0.5,awW:0.8},
-    5:{vcf:400,vct:900,vctD:5,ab:1500,safe:5000,safeD:6,per:1200,early:1,awW:0.7}
+    5:{vcf:400,vct:900,vctD:5,ab:1500,safe:5000,safeD:6,per:1200,early:1,awW:0.7},
+    6:{vcf:1500,vct:5000,vctD:9,ab:6000,safe:9000,safeD:8,per:3000,early:1,awW:0.65}
   };
   function move(c,lv){
     if(!PT)buildPT();
