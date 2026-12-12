@@ -84,10 +84,10 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointe
 @media (min-width:560px) and (min-aspect-ratio:5/4){
   body{align-items:center;min-height:100vh}
   main{
-    max-width:none;width:auto;padding:8px 16px;
+    max-width:none;width:100%;padding:8px 16px;
     display:grid;column-gap:24px;align-content:center;
-    grid-template-columns:min(calc(100vh - 16px),calc(100vw - 320px)) 272px;
-    grid-template-areas:"board h1" "board lv" "board md" "board st" "board ctrl" "board score" "board rule" "board .";
+    grid-template-columns:minmax(0,272px) min(calc(100vh - 16px),calc(100vw - 320px)) 272px;justify-content:center;
+    grid-template-areas:". board h1" ". board lv" ". board md" ". board st" ". board ctrl" ". board score" ". board rule" ". board .";
     grid-template-rows:auto auto auto auto auto auto auto 1fr;
   }
   .boardWrap{grid-area:board;align-self:center}
