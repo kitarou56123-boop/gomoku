@@ -79,6 +79,27 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointe
 @keyframes drop{from{transform:scale(1.25);opacity:.4}to{transform:scale(1);opacity:1}}
 .new{transform-box:fill-box;transform-origin:center;animation:drop .18s ease-out}
 @media (prefers-reduced-motion:reduce){.new{animation:none}}
+
+/* パソコン（横長の画面）：盤を左に大きく、ボタン類を右に並べる */
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+  body{align-items:center;min-height:100vh}
+  main{
+    max-width:none;width:auto;padding:16px 24px;
+    display:grid;column-gap:36px;align-content:center;
+    grid-template-columns:min(calc(100vh - 32px),760px) 300px;
+    grid-template-areas:"board h1" "board lv" "board md" "board st" "board ctrl" "board score" "board rule" "board .";
+    grid-template-rows:auto auto auto auto auto auto auto 1fr;
+  }
+  .boardWrap{grid-area:board;align-self:center}
+  h1{grid-area:h1;font-size:2rem;margin:8px 0 18px}
+  .levels{grid-area:lv;margin-bottom:12px}
+  main>.modes:not(.levels){grid-area:md;margin-bottom:12px}
+  #status{grid-area:st;margin:10px 0}
+  .ctrl{grid-area:ctrl;margin-top:10px}
+  .score{grid-area:score;margin-top:14px}
+  .rule{grid-area:rule}
+  .modes button:hover,.ctrl button:not(:disabled):hover{border-color:var(--ink)}
+}
 </style>
 </head>
 <body>
