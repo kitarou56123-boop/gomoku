@@ -81,12 +81,12 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointe
 @media (prefers-reduced-motion:reduce){.new{animation:none}}
 
 /* パソコン（横長の画面）：盤を左に大きく、ボタン類を右に並べる */
-@media (min-width:900px) and (min-aspect-ratio:4/3){
+@media (min-width:560px) and (min-aspect-ratio:5/4){
   body{align-items:center;min-height:100vh}
   main{
-    max-width:none;width:auto;padding:16px 24px;
-    display:grid;column-gap:36px;align-content:center;
-    grid-template-columns:min(calc(100vh - 32px),760px) 300px;
+    max-width:none;width:auto;padding:8px 16px;
+    display:grid;column-gap:24px;align-content:center;
+    grid-template-columns:min(calc(100vh - 16px),calc(100vw - 320px)) 272px;
     grid-template-areas:"board h1" "board lv" "board md" "board st" "board ctrl" "board score" "board rule" "board .";
     grid-template-rows:auto auto auto auto auto auto auto 1fr;
   }
@@ -99,6 +99,14 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointe
   .score{grid-area:score;margin-top:14px}
   .rule{grid-area:rule}
   .modes button:hover,.ctrl button:not(:disabled):hover{border-color:var(--ink)}
+}
+@media (min-width:560px) and (min-aspect-ratio:5/4) and (max-height:480px){
+  h1{font-size:1.3rem;margin:0 0 6px}
+  .levels,main>.modes:not(.levels){margin-bottom:4px}
+  #status{margin:4px 0}
+  .ctrl{margin-top:4px}
+  .score{margin-top:6px}
+  .rule{display:none}
 }
 </style>
 </head>
